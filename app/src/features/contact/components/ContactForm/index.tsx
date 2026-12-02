@@ -2,6 +2,7 @@ import Button from '@/components/ui/Button'
 import Divider from '@/components/ui/Divider'
 import Glass from '@/components/ui/Glass'
 import { useContactForm } from '../../hooks'
+import { MESSAGE_CHARACTER_LIMIT } from '../../schemas'
 import Input from './Input'
 
 const ContactForm: React.FC = () => {
@@ -78,8 +79,9 @@ const ContactForm: React.FC = () => {
                 value: field.state.value,
                 errorMessage: field.state.meta.errors[0]?.message,
               }}
-              labelText="Message (Max 500)"
+              labelText={`Message (Max ${MESSAGE_CHARACTER_LIMIT})`}
               inputMode="textArea"
+              characterLimit={MESSAGE_CHARACTER_LIMIT}
             />
           )}
         </form.Field>

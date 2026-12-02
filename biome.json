@@ -14,7 +14,8 @@
             "vitest.config.ts",
             "**/biome.{json,jsonc}",
             "**/package.json",
-            "**/tsconfig*.json"
+            "**/tsconfig*.json",
+            "!!**/dist"
         ]
     },
     "formatter": {

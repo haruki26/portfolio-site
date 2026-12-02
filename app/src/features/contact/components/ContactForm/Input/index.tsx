@@ -15,6 +15,7 @@ interface Props {
   isRequire?: boolean
   labelText: string
   inputMode: 'input' | 'textArea'
+  characterLimit?: number
 }
 
 const Input: React.FC<Props> = ({
@@ -22,7 +23,10 @@ const Input: React.FC<Props> = ({
   isRequire = true,
   labelText,
   inputMode,
+  characterLimit,
 }) => {
+  const countId = `${formValue.name}-character-count`
+  const characterCount = Array.from(formValue.value).length
   const args: React.InputHTMLAttributes<
     HTMLInputElement | HTMLTextAreaElement
   > = {
@@ -44,18 +48,36 @@ const Input: React.FC<Props> = ({
       {inputMode === 'input' ? (
         <input type={formValue.type} {...args} />
       ) : (
-        <textarea {...args} />
+        <textarea
+          {...args}
+          aria-describedby={characterLimit !== undefined ? countId : undefined}
+        />
       )}
       <span
         aria-hidden={true}
         className={cn(
           'font-orbitron pointer-events-none absolute top-0 left-0 pl-1',
-          'transform transition duration-150',
+          'transform transition duration-150 motion-reduce:transition-none',
+          'peer-[:placeholder-shown:not(:focus)]:text-base-content/75',
           'peer-focus:-translate-y-6 peer-[:not(:placeholder-shown)]:-translate-y-6',
         )}
       >
         {labelText}
       </span>
+      {inputMode === 'textArea' && characterLimit !== undefined && (
+        <p
+          id={countId}
+          className={cn(
+            'pr-2 text-right text-sm tabular-nums',
+            characterCount > characterLimit
+              ? 'text-red-400'
+              : 'text-base-content/75',
+          )}
+        >
+          <span className="sr-only">Characters:</span>
+          {` ${characterCount} / ${characterLimit}`}
+        </p>
+      )}
       {formValue.errorMessage && (
         <LabelWithIcon
           className="pt-1.5 pl-0.5 text-red-400"

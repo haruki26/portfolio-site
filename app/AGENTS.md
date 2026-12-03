@@ -57,7 +57,7 @@ app/
 ├── test/                          # vitest setup files (see Tests)
 ├── public/                        # static assets served as-is (avatar.webp, manifest.json, ...)
 ├── .env / .env.sample             # MICROCMS_API_KEY, MICROCMS_SERVICE_DOMAIN, FORM_API_URL
-├── wrangler.jsonc                 # name=portfolio, compatibility_date=2026-02-27
+├── wrangler.jsonc                 # name=portfolio, compatibility_date=2026-11-30
 ├── vite.config.ts                 # see vite quirks below
 ├── vitest.config.ts               # 3 projects
 └── tsconfig.json                  # extends workspace base; includes all *.ts/tsx
@@ -112,7 +112,7 @@ Run a single project: `pnpm exec vitest --project=page` (or `unit logic`, `compo
 ## Env & deployment
 
 - `app/.env` (gitignored) must define `MICROCMS_API_KEY`, `MICROCMS_SERVICE_DOMAIN`, `FORM_API_URL`. Missing values throw `EnvError` at import of `@/libs/env`.
-- `wrangler.jsonc` `name=portfolio`, `compatibility_date=2026-02-27`, flags `["nodejs_compat"]`. The main is `@tanstack/react-start/server-entry`.
+- `wrangler.jsonc` `name=portfolio`, `compatibility_date=2026-11-30`, flags `["nodejs_compat"]`. The main is `@tanstack/react-start/server-entry`.
 - `deploy.yaml` writes `.env` from secrets and runs `pnpm run deploy` (i.e. `vite build && wrangler deploy`).
 
 ## Vite quirks (`app/vite.config.ts`)

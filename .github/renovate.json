@@ -43,6 +43,15 @@
         },
         {
             "matchManagers": [
+                "mise"
+            ],
+            "matchDepNames": [
+                "node"
+            ],
+            "allowedVersions": ">=24 <25"
+        },
+        {
+            "matchManagers": [
                 "npm"
             ],
             "groupName": "pnpm dependencies",

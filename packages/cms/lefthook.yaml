@@ -2,7 +2,11 @@ pre-commit:
   commands:
     check-cms-pack:
       root: packages/cms/
-      glob: packages/cms/**/*.ts
+      glob:
+        - packages/cms/src/*.ts
+        - packages/cms/src/**/*.ts
+        - packages/cms/test/*.ts
+        - packages/cms/test/**/*.ts
       run: pnpm biome check --write {staged_files}
       stage_fixed: true
 

@@ -2,8 +2,16 @@ pre-commit:
   commands:
     check:
       root: app/
-      glob: "app/**/*.{ts,tsx,json}"
-      run: pnpm biome check --write {staged_files}
+      glob:
+        - app/src/*
+        - app/src/**/*
+        - app/index.html
+        - app/*/index.html
+        - app/**/index.html
+      exclude:
+        - app/src/routeTree.gen.ts
+        - app/src/styles.css
+      run: pnpm biome check --write --no-errors-on-unmatched {staged_files}
       stage_fixed: true
 
 pre-push:

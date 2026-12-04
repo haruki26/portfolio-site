@@ -11,13 +11,15 @@ on:
     types: [opened, reopened, synchronize, ready_for_review]
     paths:
       - ".github/workflows/check-cms.yaml"
+      - ".github/workflows/ts-ci.yaml"
+      - ".github/actions/**"
+      - "mise.toml"
       - "package.json"
       - "pnpm-lock.yaml"
       - "pnpm-workspace.yaml"
       - "biome.json"
-      - ".github/workflows/ts-ci.yaml"
-      - "packages/cms/**/*.ts"
-      - "packages/cms/package.json"
+      - "tsconfig.base.json"
+      - "packages/cms/**"
 
 permissions:
   contents: read

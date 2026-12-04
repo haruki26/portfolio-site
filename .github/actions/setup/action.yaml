@@ -10,10 +10,15 @@ runs:
           version: "11.1.0"
           run_install: false
 
+      - name: Read Node.js version
+        id: node-version
+        run: python3 -c 'import tomllib; print("node-version=" + tomllib.load(open("mise.toml", "rb"))["tools"]["node"])' >> "$GITHUB_OUTPUT"
+        shell: bash
+
       - name: Setup Node.js
         uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e
         with:
-          node-version: "24.15.0"
+          node-version: ${{ steps.node-version.outputs.node-version }}
           cache: "pnpm"
 
       - name: Install dependencies

@@ -1,6 +1,5 @@
 import { fileURLToPath, URL } from 'node:url'
 import { defineConfig } from 'vite'
-import topLevelAwait from 'vite-plugin-top-level-await'
 import wasm from 'vite-plugin-wasm'
 
 export default defineConfig({
@@ -17,7 +16,7 @@ export default defineConfig({
     ],
     tsconfigPaths: true,
   },
-  plugins: [wasm(), topLevelAwait()],
+  plugins: [wasm()],
   build: {
     target: 'es2022',
     lib: {

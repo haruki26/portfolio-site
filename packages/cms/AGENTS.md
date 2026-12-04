@@ -9,7 +9,7 @@ You are working on `@repo/cms`, a workspace-internal microCMS client. It is cons
 ## Stack
 
 - **Language:** TypeScript (extends `tsconfig.base.json`: `strict`, `verbatimModuleSyntax`, `composite`, `noEmit` — the package emits via Vite instead)
-- **Bundler:** Vite 7 (workspace catalog) with `vite-plugin-dts` (types) and `vite-plugin-top-level-await`
+- **Bundler:** Vite 7 (workspace catalog) with `vite-plugin-dts` (types)
 - **Runtime dep:** `microcms-js-sdk` (private API surface — no direct consumers in `app/`)
 - **Tests:** Vitest 4, single `unit logic` project (`packages/cms/vitest.config.ts`)
 - **Lint/format:** Biome 2.2 via the root `biome.json` (this package's `biome.json` only sets `files.includes` to `src/**/*.ts` and `test/**/*.ts`)

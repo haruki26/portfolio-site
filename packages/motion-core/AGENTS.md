@@ -11,7 +11,7 @@ You are working on `motion-core`, a Rust crate compiled to WebAssembly via `wasm
 - **Rust:** 1.94 (pinned in `packages/motion-core/rust-toolchain.toml`, with `rustfmt` + `clippy` + `wasm32-unknown-unknown` target)
 - **Rust deps:** `wasm-bindgen = 0.2.114`, `tsify-next = 0.5.4`, `serde = 1.0.215`, `thiserror = 2.0.18` (`Cargo.toml`)
 - **TS bridge:** `ts/index.ts` re-exports a lazy `createWasm()` that calls `init()` from `@pkg/motion_core` exactly once
-- **Bundler:** Vite 7 (workspace catalog) with `vite-plugin-wasm` + `vite-plugin-top-level-await`
+- **Bundler:** Vite 7 (workspace catalog) with `vite-plugin-wasm`
 - **Lint/format:** Biome 2.2 over `ts/**/*` only (the wasm-bindgen output in `pkg/` is excluded by `packages/motion-core/biome.json`); `rustfmt` + `cargo clippy` over `src/**/*.rs` (pre-commit hook)
 
 ## Commands

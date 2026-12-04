@@ -1,7 +1,6 @@
 import { fileURLToPath, URL } from 'node:url'
 import { defineConfig } from 'vite'
 import dts from 'vite-plugin-dts'
-import topLevelAwait from 'vite-plugin-top-level-await'
 
 export default defineConfig({
   resolve: {
@@ -14,7 +13,6 @@ export default defineConfig({
     tsconfigPaths: true,
   },
   plugins: [
-    topLevelAwait(),
     dts({
       insertTypesEntry: true,
       exclude: ['**/*.test.ts', '**/test/**'],

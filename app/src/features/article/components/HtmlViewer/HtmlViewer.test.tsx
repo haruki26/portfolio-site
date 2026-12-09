@@ -1,16 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import HtmlViewer from '.'
 
-vi.mock('react-syntax-highlighter', () => ({
-  Prism: ({ children }: { children: React.ReactNode }) => (
-    <pre data-testid="syntax-highlighter">{children}</pre>
-  ),
-}))
-
-vi.mock('react-syntax-highlighter/dist/esm/styles/prism', () => ({
-  solarizedDarkAtom: {},
-}))
-
 describe('HtmlViewer', () => {
   it('HTML文字列を表示し、inline codeにスタイルを適用する', () => {
     const { container } = render(
@@ -25,21 +15,42 @@ describe('HtmlViewer', () => {
     expect(container.firstChild).toHaveClass('prose', 'custom-class')
   })
 
-  it('pre > code をシンタックスハイライトとして表示する', () => {
-    render(
-      <HtmlViewer htmlString="<pre><code class='language-ts'>const x = 1</code></pre>" />,
+  it.each([
+    ['bash', 'if true; then echo yes; fi'],
+    ['typescript', 'const value: string = "yes"'],
+    ['ts', 'const value: string = "yes"'],
+    ['tsx', 'const view = &lt;div /&gt;'],
+  ])('%sコードを実際にシンタックスハイライトする', (language, code) => {
+    const { container } = render(
+      <HtmlViewer
+        htmlString={`<pre><code class='language-${language}'>${code}</code></pre>`}
+      />,
     )
 
-    expect(screen.getByTestId('syntax-highlighter')).toHaveTextContent(
-      'const x = 1',
-    )
+    expect(container.querySelector('span.token')).toBeInTheDocument()
   })
 
-  it('pre > code のclassがundefinedでもシンタックスハイライトとして表示する', () => {
-    render(<HtmlViewer htmlString="<pre><code>const y = 2</code></pre>" />)
+  it.each([
+    ['unknown', 'custom syntax'],
+    ['', 'plain code'],
+    ['conf', 'setting = value'],
+  ])('%s言語はプレーンテキストとして表示する', (language, code) => {
+    const { container } = render(
+      <HtmlViewer
+        htmlString={`<pre><code${language ? ` class='language-${language}'` : ''}>${code}</code></pre>`}
+      />,
+    )
 
-    expect(screen.getByTestId('syntax-highlighter')).toHaveTextContent(
-      'const y = 2',
+    expect(screen.getByText(code)).toBeInTheDocument()
+    expect(container.querySelector('.token')).not.toBeInTheDocument()
+  })
+
+  it('画像をlazy loadし、altがなければ代替テキストを設定する', () => {
+    render(<HtmlViewer htmlString="<img src='/image.png'>" />)
+
+    expect(screen.getByRole('img', { name: 'Article image' })).toHaveAttribute(
+      'loading',
+      'lazy',
     )
   })
 })

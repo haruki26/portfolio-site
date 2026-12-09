@@ -1,16 +1,32 @@
 import parse, {
-  Element,
+  type Element,
   type HTMLReactParserOptions,
-  Text,
+  type Text,
 } from 'html-react-parser'
-import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter'
+import { PrismLight as SyntaxHighlighter } from 'react-syntax-highlighter'
+import bash from 'react-syntax-highlighter/dist/esm/languages/prism/bash'
+import tsx from 'react-syntax-highlighter/dist/esm/languages/prism/tsx'
+import typescript from 'react-syntax-highlighter/dist/esm/languages/prism/typescript'
 import { solarizedDarkAtom as highlightStyle } from 'react-syntax-highlighter/dist/esm/styles/prism'
 import { cn } from '@/libs/cn'
 
-const isElement = (domNode: unknown): domNode is Element =>
-  domNode instanceof Element
+SyntaxHighlighter.registerLanguage('bash', bash)
+SyntaxHighlighter.registerLanguage('typescript', typescript)
+SyntaxHighlighter.registerLanguage('tsx', tsx)
 
-const isText = (domNode: unknown): domNode is Text => domNode instanceof Text
+const supportedLanguages = new Set(['bash', 'typescript', 'ts', 'tsx'])
+
+const isElement = (domNode: unknown): domNode is Element =>
+  typeof domNode === 'object' &&
+  domNode !== null &&
+  'type' in domNode &&
+  domNode.type === 'tag'
+
+const isText = (domNode: unknown): domNode is Text =>
+  typeof domNode === 'object' &&
+  domNode !== null &&
+  'type' in domNode &&
+  domNode.type === 'text'
 
 const options: HTMLReactParserOptions = {
   replace(domNode) {
@@ -27,11 +43,15 @@ const options: HTMLReactParserOptions = {
           isText(firstChild.firstChild)
         ) {
           const lang = firstChild.attribs.class
-            ? firstChild.attribs.class.replace('language-', '')
-            : undefined
+            ?.split(/\s+/)
+            .find((className) => className.startsWith('language-'))
+            ?.slice('language-'.length)
 
           return (
-            <SyntaxHighlighter language={lang} style={highlightStyle}>
+            <SyntaxHighlighter
+              language={lang && supportedLanguages.has(lang) ? lang : 'text'}
+              style={highlightStyle}
+            >
               {firstChild.firstChild.data}
             </SyntaxHighlighter>
           )

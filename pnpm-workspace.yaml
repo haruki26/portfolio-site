@@ -14,7 +14,7 @@ catalog:
 
 catalogs:
   build:
-    vite: 8.4.1
+    vite: 8.4.2
   test:
     "@vitest/coverage-v8": 5.1.2
     vitest: 5.1.2

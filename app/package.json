@@ -18,8 +18,8 @@
         "ci:type": "tsc --noEmit"
     },
     "dependencies": {
-        "@cloudflare/vite-plugin": "2.0.3",
-        "@primer/octicons-react": "19.43.1",
+        "@cloudflare/vite-plugin": "2.2.0",
+        "@primer/octicons-react": "19.44.0",
         "@repo/cms": "workspace:*",
         "@storybook/react-vite": "11.0.7",
         "@tailwindcss/vite": "4.3.5",
@@ -33,7 +33,7 @@
         "clsx": "2.1.1",
         "dotenv": "18.0.10",
         "html-react-parser": "6.1.13",
-        "lucide-react": "1.91.0",
+        "lucide-react": "1.94.0",
         "react": "19.3.1",
         "react-dom": "19.3.1",
         "react-syntax-highlighter": "16.1.2",
@@ -55,10 +55,10 @@
         "@types/react-syntax-highlighter": "15.5.13",
         "@vitejs/plugin-react": "6.3.1",
         "@vitest/coverage-v8": "catalog:test",
-        "jsdom": "31.2.0",
+        "jsdom": "31.3.0",
         "typescript": "catalog:",
         "vite": "catalog:build",
         "vitest": "catalog:test",
-        "wrangler": "4.173.1"
+        "wrangler": "4.176.0"
     }
 }

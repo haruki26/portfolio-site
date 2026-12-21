@@ -10,7 +10,7 @@ allowBuilds:
   workerd: true
 
 catalog:
-  typescript: 7.0.2
+  typescript: 7.1.2
 
 catalogs:
   build:

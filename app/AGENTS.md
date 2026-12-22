@@ -13,7 +13,7 @@ You are an expert front-end / full-stack engineer working in `app/`, a TanStack 
 - **Validation:** Zod 4 — schemas in `src/features/<domain>/schemas.ts`, types inferred via `z.infer`
 - **Server functions:** `@tanstack/react-start` (`createServerFn`, `createServerOnlyFn`)
 - **Forms:** `@tanstack/react-form` (see `src/features/contact/hooks/index.ts`)
-- **Deploy:** Wrangler 4 + `@cloudflare/vite-plugin`. `wrangler.jsonc` enables `nodejs_compat`; `main` is `@tanstack/react-start/server-entry`
+- **Deploy:** `cf` CLI + `@cloudflare/vite-plugin` v2. Worker settings live in `cloudflare.config.ts`.
 - **Tooling:** Biome 2.2 (lint/format, single root config), Vitest 4 (3 projects — see Tests)
 - **Storybook 10** in `app/.storybook/`; stories match `src/**/*.stories.@(ts|tsx)`
 
@@ -25,7 +25,7 @@ You are an expert front-end / full-stack engineer working in `app/`, a TanStack 
 - `pnpm test:coverage` — used by CI; outputs `coverage/coverage-*.json`
 - `pnpm lint|format|check` — Biome. `check --write` is what lefthook runs on pre-commit
 - `pnpm ci:check` (= `biome check`) and `pnpm ci:type` (= `tsc --noEmit`) — what `ts-ci.yaml` runs
-- `pnpm deploy` — `vite build && wrangler deploy`. Needs `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`
+- `pnpm deploy` — `pnpm run build && cf deploy --prebuilt --secrets-file .env`. Needs `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`
 - `pnpm storybook` — port 6006. Stories live in `src/**/*.stories.@(ts|tsx)`
 
 ## Project structure
@@ -57,7 +57,7 @@ app/
 ├── test/                          # vitest setup files (see Tests)
 ├── public/                        # static assets served as-is (avatar.webp, manifest.json, ...)
 ├── .env / .env.sample             # MICROCMS_API_KEY, MICROCMS_SERVICE_DOMAIN, FORM_API_URL
-├── wrangler.jsonc                 # name=portfolio, compatibility_date=2026-11-30
+├── cloudflare.config.ts           # Worker entrypoint and compatibility settings
 ├── vite.config.ts                 # see vite quirks below
 ├── vitest.config.ts               # 3 projects
 └── tsconfig.json                  # extends workspace base; includes all *.ts/tsx
@@ -112,8 +112,9 @@ Run a single project: `pnpm exec vitest --project=page` (or `unit logic`, `compo
 ## Env & deployment
 
 - `app/.env` (gitignored) must define `MICROCMS_API_KEY`, `MICROCMS_SERVICE_DOMAIN`, `FORM_API_URL`. Missing values throw `EnvError` at import of `@/libs/env`.
-- `wrangler.jsonc` `name=portfolio`, `compatibility_date=2026-11-30`, flags `["nodejs_compat"]`. The main is `@tanstack/react-start/server-entry`.
-- `deploy.yaml` writes `.env` from secrets and runs `pnpm run deploy` (i.e. `vite build && wrangler deploy`).
+- `cloudflare.config.ts` defines the `portfolio` Worker with compatibility date `2026-11-30`, the `nodejs_compat` flag, and entrypoint `@tanstack/react-start/server-entry`.
+- The Worker declares the same three variables as secret bindings. The deploy command uploads their values from `.env` with the Worker version.
+- `check-site.yaml` writes `.env` from secrets and runs `pnpm build` on pushes to `main` and same-repository PRs. `deploy.yaml` writes the same variables and runs `pnpm run deploy`.
 
 ## Vite quirks (`app/vite.config.ts`)
 
@@ -169,7 +170,7 @@ const Button: React.FC<Props> = ({
 ### Ask first
 
 - Add a new route folder.
-- Change `wrangler.jsonc`.
+- Change `cloudflare.config.ts`.
 - Modify the sitemap host.
 - Touch `prerender` / `sitemap` config in `vite.config.ts`.
 
@@ -179,4 +180,4 @@ const Button: React.FC<Props> = ({
 - Import `microcms-js-sdk` directly. Go through `@repo/cms`.
 - Add a `index.lazy.tsx` sibling to a route file. The lazy pattern is being removed — write to `index.tsx` and let the router plugin regenerate `routeTree.gen.ts`.
 - Hand-edit `routeTree.gen.ts`.
-- Touch `app/.tanstack/`, `app/.wrangler/`, `app/coverage/`, or `app/dist/`.
+- Touch `app/.tanstack/`, `app/.cloudflare/`, `app/coverage/`, or `app/dist/`.
